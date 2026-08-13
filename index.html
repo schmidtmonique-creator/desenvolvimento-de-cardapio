@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevBurger - Cardápio Digital</title>
+  <style>
+    /* Reset & Variáveis Globais */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary-color: #e63946;
+      --secondary-color: #f1faee;
+      --accent-color: #ffb703;
+      --dark-color: #1d3557;
+      --text-color: #2b2d42;
+      --card-bg: #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: #f8f9fa;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Cabeçalho e Navegação */
+    header {
+      background-color: var(--dark-color);
+      color: white;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      font-size: 1.8rem;
+      color: var(--accent-color);
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--secondary-color);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    /* Banner Principal */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                  url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: white;
+      text-align: center;
+      padding: 5rem 1rem;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-color);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+    }
+
+    /* Layout Principal */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--dark-color);
+      margin-bottom: 1.5rem;
+      border-bottom: 3px solid var(--primary-color);
+      display: inline-block;
+    }
+
+    .center-wrapper {
+      text-align: center;
+    }
+
+    /* Categorias & Produtos */
+    .category-title {
+      font-size: 1.5rem;
+      margin: 2rem 0 1rem 0;
+      color: var(--primary-color);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-desc {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.75rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #c1121f;
+    }
+
+    /* Seção Promoções */
+    .promo-badge {
+      background-color: var(--accent-color);
+      color: var(--dark-color);
+      padding: 0.25rem 0.5rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      width: fit-content;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Carrinho Simulado */
+    .cart-summary {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      border-left: 5px solid var(--accent-color);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-total {
+      font-weight: bold;
+      margin-top: 1rem;
+      text-align: right;
+      font-size: 1.2rem;
+    }
+
+    /* Sobre o Restaurante */
+    .about-text {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      text-align: justify;
+    }
+
+    /* Contato & Formulário */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .contact-info, .contact-form {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: var(--dark-color);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    .social-links {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <h1>🍔 DevBurger</h1>
+        <p>O hambúrguer perfeito para o seu código!</p>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#promocoes">Promoções</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="inicio" class="hero">
+    <h2>O melhor sabor da cidade está aqui!</h2>
+    <p>Ingredientes selecionados, sabor inigualável e entrega rápida.</p>
+  </section>
+
+  <div class="container">
+
+    <section id="cardapio">
+      <div class="center-wrapper">
+        <h2 class="section-title">Nosso Cardápio</h2>
+      </div>
+
+      <h3 class="category-title">🍔 Hambúrgueres</h3>
+      <div class="products-grid">
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" alt="X-Bacon">
+          <div class="product-info">
+            <h4 class="product-title">X-Bacon</h4>
+            <p class="product-desc">Pão brioche, hambúrguer artesanal 180g, queijo cheddar, bacon crocante e molho da casa.</p>
+            <span class="product-price">R$ 32,90</span>
+            <button class="btn">Adicionar ao Pedido</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=500&q=80" alt="Dev Burger Clássico">
+          <div class="product-info">
+            <h4 class="product-title">Dev Burger Clássico</h4>
+            <p class="product-desc">Pão com gergelim, hambúrguer 150g, queijo prato, alface, tomate e maionese artesanal.</p>
+            <span class="product-price">R$ 28,00</span>
+            <button class="btn">Adicionar ao Pedido</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=500&q=80" alt="Duplo Cheddar">
+          <div class="product-info">
+            <h4 class="product-title">Duplo Cheddar</h4>
+            <p class="product-desc">Pão australiano, 2 hambúrgueres de 150g, cheddar cremoso duplo e cebola caramelizada.</p>
+            <span class="product-price">R$ 38,50</span>
+            <button class="btn">Adicionar ao Pedido</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title">🍟 Porções</h3>
+      <div class="products-grid">
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=80" alt="Batata Frita Tradicional">
+          <div class="product-info">
+            <h4 class="product-title">Batata Rústica</h4>
+            <p class="product-desc">Porção de 400g de batatas rústicas fofinhas por dentro e crocantes por fora, temperadas com ervas.</p>
+            <span class="product-price">R$ 22,00</span>
+            <button class="btn">Adicionar ao Pedido</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=500&q=80" alt="Batata com Cheddar e Bacon">
+          <div class="product-info">
+            <h4 class="product-title">Batata Supreme</h4>
+            <p class="product-desc">Porção de 500g cobertas com creme de cheddar derretido e pedaços generosos de bacon.</p>
+            <span class="product-price">R$ 29,90</span>
+            <button class="btn">Adicionar ao Pedido</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=500&q=80" alt="Onion Rings">
+          <div class="product-info">
+            <h4 class="product-title">Onion Rings</h4>
+            <p class="product-desc">Anéis de cebola empanados e super crocantes (12 unidades). Acompanha molho barbecue.</p>
+            <span class="product-price">R$ 24,00</span>
+            <button class="btn">Adicionar ao Pedido</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title">🥤 Bebidas</h3>
+      <div class="products-grid">
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=80" alt="Refrigerante">
+          <div class="product-info">
+            <h4 class="product-title">Refrigerante Lata</h4>
+            <p class="product-desc">Lata de 350ml (Coca-Cola, Guaraná Antarctica ou Sprite - escolha no pedido).</p>
+            <span class="product-price">R$ 7,00</span>
+            <button class="btn">Adicionar ao Pedido</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=500&q=80" alt="Suco Natural">
+          <div class="product-info">
+            <h4 class="product-title">Suco Natural 500ml</h4>
+            <p class="product-desc">Suco 100% natural feito na hora (Laranja, Limão ou Maracujá).</p>
+            <span class="product-price">R$ 10,00</span>
+            <button class="btn">Adicionar ao Pedido</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80" alt="Milkshake">
+          <div class="product-info">
+            <h4 class="product-title">Milkshake de Chocolate</h4>
+            <p class="product-desc">Milkshake cremoso de 400ml feito com sorvete artesanal de chocolate e calda de cacau.</p>
+            <span class="product-price">R$ 18,90</span>
+            <button class="btn">Adicionar ao Pedido</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="category-title">🍰 Sobremesas</h3>
+      <div class="products-grid">
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=500&q=80" alt="Brownie">
+          <div class="product-info">
+            <h4 class="product-title">Brownie com Sorvete</h4>
+            <p class="product-desc">Brownie quente de chocolate meio amargo servido com uma bola de sorvete de creme.</p>
+            <span class="product-price">R$ 16,00</span>
+            <button class="btn">Adicionar ao Pedido</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=500&q=80" alt="Pudim">
+          <div class="product-info">
+            <h4 class="product-title">Pudim de Leite Moça</h4>
+            <p class="product-desc">Fatia de pudim caseiro super cremoso, sem furinhos, com calda de caramelo.</p>
+            <span class="product-price">R$ 12,00</span>
+            <button class="btn">Adicionar ao Pedido</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=500&q=80" alt="Churros">
+          <div class="product-info">
+            <h4 class="product-title">Mini Churros</h4>
+            <p class="product-desc">Porção com 6 mini churros recheados com bastante doce de leite e polvilhados com canela.</p>
+            <span class="product-price">R$ 15,00</span>
+            <button class="btn">Adicionar ao Pedido</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="promocoes">
+      <div class="center-wrapper">
+        <h2 class="section-title">🔥 Promoções Especiais</h2>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1610614819513-58e34989848b?auto=format&fit=crop&w=500&q=80" alt="Combo Dev">
+          <div class="product-info">
+            <span class="promo-badge">20% OFF</span>
+            <h4 class="product-title">Combo Full Stack</h4>
+            <p class="product-desc">1 Dev Burger Clássico + 1 Batata Rústica + 1 Refrigerante Lata.</p>
+            <span class="product-price">R$ 45,50</span>
+            <button class="btn">Aproveitar Promoção</button>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=500&q=80" alt="Combo Casal">
+          <div class="product-info">
+            <span class="promo-badge">OFERTA DO DIA</span>
+            <h4 class="product-title">Combo Duplo Bug</h4>
+            <p class="product-desc">2 X-Bacon + 1 Batata Supreme + 2 Refrigerantes em Lata.</p>
+            <span class="product-price">R$ 79,90</span>
+            <button class="btn">Aproveitar Promoção</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="carrinho">
+      <div class="center-wrapper">
+        <h2 class="section-title">🛒 Seu Carrinho (Simulação)</h2>
+      </div>
+      <div class="cart-summary">
+        <div class="cart-item">
+          <span>1x X-Bacon</span>
+          <span>R$ 32,90</span>
+        </div>
+        <div class="cart-item">
+          <span>1x Batata Rústica</span>
+          <span>R$ 22,00</span>
+        </div>
+        <div class="cart-item">
+          <span>1x Refrigerante Lata</span>
+          <span>R$ 7,00</span>
+        </div>
+        <div class="cart-total">
+          Total: R$ 61,90
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="center-wrapper">
+        <h2 class="section-title">Sobre a DevBurger</h2>
+      </div>
+      <div class="about-text">
+        <p>A DevBurger nasceu no ano de 2024 com uma proposta inovadora: unir a paixão pela tecnologia e pelo desenvolvimento de software com a arte de criar hambúrgueres artesanais inesquecíveis.</p>
+        <br>
+        <p><strong>Nossa História:</strong> Fundada por entusiastas da programação que passavam noites em claro codificando, percebemos a necessidade de refeições saborosas, de rápida entrega e feitas com ingredientes de altíssima qualidade para manter a energia no topo.</p>
+        <br>
+        <p><strong>Nossa Missão:</strong> Entregar uma experiência gastronômica excelente, transformando a refeição em um momento de pausa, alegria e sabor memorável para todos os nossos clientes.</p>
+        <br>
+        <p><strong>Diferenciais:</strong></p>
+        <ul>
+          <li>Carne 100% bovina selecionada, moida diariamente (Blend Exclusivo).</li>
+          <li>Pães artesanais assados diariamente para garantir o máximo de frescor.</li>
+          <li>Molhos e maioneses desenvolvidos do zero pela nossa equipe de chefs.</li>
+          <li>Embalagens ecológicas que mantêm o alimento aquecido e sustentável.</li>
+        </ul>
+        <br>
+        <p><strong>Horário de Funcionamento:</strong> De Segunda a Domingo, das 18h00 às 23h30.</p>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="center-wrapper">
+        <h2 class="section-title">Fale Conosco</h2>
+      </div>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>Informações de Contato</h3>
+          <p style="margin-top:1rem;"><strong>📍 Endereço:</strong> Rua dos Desenvolvedores, 1010 - Bairro Tech</p>
+          <p><strong>📞 Telefone:</strong> (11) 4002-8922</p>
+          <p><strong>💬 WhatsApp:</strong> (11) 99999-8888</p>
+          <p><strong>✉️ E-mail:</strong> contato@devburger.com.br</p>
+          <p><strong>⏰ Atendimento:</strong> Diariamente das 17h00 às 00h00</p>
+        </div>
+
+        <form class="contact-form" action="#" method="POST">
+          <h3>Envie uma Mensagem</h3>
+          <div class="form-group" style="margin-top:1rem;">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+          </div>
+          <div class="form-group">
+            <label for="telefone">Tele
